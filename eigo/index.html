@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}[hidden]{display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}[hidden]{display:none!important}</style></head><body>
 <title>科学英語和訳ドリル</title>
 <meta name="claude:search" content="科学英語の教科書(Unit 1〜9、15)を読んで解く自習サイト。段落ごとの日本語の要点、重要文の区切り読み、和訳の自己採点、語句の意味、本文の正誤と要約の穴埋め、単語テストがある。目次から単元を選ぶ。リーディング教材、英語の問題集、試験対策。">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -291,8 +291,8 @@ U.forEach(u=>{const Q=u.q=[],a=u.k?'5n':u.u-1;
  (u.a||[]).forEach((x,i)=>Q.push({id:a+'a'+i,g:'w',s:'語群から選ぶ(Before You Read A)',jp:x[0],f:x[1],bank:u.bank,e:x[2]}));
  (u.tf||[]).forEach((x,i)=>Q.push({id:a+'t'+i,g:'r',s:'本文と一致するか(Comprehension A)',en:x[0],o:['T(一致する)','F(一致しない)'],r:x[1]?0:1,k:1,e:`根拠は第${x[2]}段落。`+x[3]}));
  (u.sum||[]).forEach((x,i)=>Q.push({id:a+'m'+i,g:'r',s:'要約の穴埋め(Comprehension B)。頭文字に続けて入力',f:x[1],e:x[2]}))});
-const TAB=[['read','要点'],['yaku','和訳'],['goku','語句'],['kaku','確認'],['tango','単語']],GR={yaku:'j',goku:'w',kaku:'r'};
-let X=null,u=null,tab='',at={},hide=false,T=null;
+const TAB=[['read','本文'],['yaku','和訳'],['goku','語句'],['kaku','確認'],['tango','単語']],GR={yaku:'j',goku:'w',kaku:'r'};
+const TK='eigo-texts-1',need=u=>+u.par[u.par.length-1][0].match(/\d+$/)[0];let X=null;try{X=JSON.parse(localStorage.getItem(TK))}catch{}let u=null,tab='',at={},hide=false,T=null;
 const canSay='speechSynthesis' in window,say=t=>{try{speechSynthesis.cancel();const m=new SpeechSynthesisUtterance(t);m.lang='en-US';m.rate=.9;speechSynthesis.speak(m)}catch{}};
 const sp=(t,l)=>canSay?`<button class="sp" data-say="${esc(t)}" aria-label="${l||'発音を聞く'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l6 5V4L8 9zM17.5 8.5a5 5 0 0 1 0 7"/></svg></button>`:'';
 const plain=x=>x.c.map(c=>c[0]).join(' ').replace(/(\w) —/g,'$1—').replace(/— (\w)/g,'—$1');
@@ -307,15 +307,23 @@ const paras=()=>X&&X[u.u];
 const home=()=>{const all=U.flatMap(x=>x.q);$('bar').hidden=true;const L=S.last&&U.find(x=>x.u==S.last[0]);
  app.innerHTML=`<div class="top"><div><h1>科学英語和訳ドリル</h1><p>教科書と一緒に使う、和訳と語句の問題集。${all.length}問中 ${done(all)}問クリア</p></div>${L?`<a class="b p" href="#u${L.u}-${S.last[1]}">Unit ${L.u} の続きから</a>`:'<a class="b p" href="#u1-read">Unit 1 から始める</a>'}</div>
 <div class="toc">${U.map((x,i)=>{const k=done(x.q);return `<a href="#u${x.u}-read"><span class="pic" style="background:${x.bg}">${SC[i]}</span><span class="no"><b>Unit ${x.u}</b><span class="mut">${k}/${x.q.length}問</span></span><span class="en">${x.t}</span><span class="ja">${x.n}</span><span class="g"><i style="width:${100*k/x.q.length}%"></i></span></a>`}).join('')}</div>`};
-const bar=()=>{const i=U.indexOf(u),p=U[i-1],n=U[i+1],b=$('bar');b.hidden=false;b.innerHTML=`<div class="r"><a href="#home">目次</a><b>Unit ${u.u}</b><span>${p?`<a href="#u${p.u}-${tab}" aria-label="前の単元">‹ ${p.u}</a>`:''}${n?`<a href="#u${n.u}-${tab}" aria-label="次の単元">${n.u} ›</a>`:''}</span></div><nav id="tabs" aria-label="学習メニュー">${TAB.map(([k,n])=>`<a href="#u${u.u}-${k}" ${k==tab?'aria-current="page"':''}>${n}</a>`).join('')}</nav>`};
+const bar=()=>{const i=U.indexOf(u),p=U[i-1],n=U[i+1],b=$('bar');b.hidden=false;b.innerHTML=`<div class="r"><a href="#home">目次</a><b>Unit ${u.u}</b><span>${p?`<a href="#u${p.u}-${tab}" aria-label="前の単元">‹ ${p.u}</a>`:''}${n?`<a href="#u${n.u}-${tab}" aria-label="次の単元">${n.u} ›</a>`:''}</span></div><nav id="tabs" aria-label="学習メニュー">${TAB.map(([k,n])=>`<a href="#u${u.u}-${k}" ${k==tab?'aria-current="page"':''}>${k=='read'&&!paras()?'要点':n}</a>`).join('')}</nav>`};
+const box=()=>`<details class="own" style="border-top:1.5px solid var(--line);margin-top:1.5rem"><summary>自分用の本文を${paras()?'入れ直す・消す':'入れる'}</summary><p>入れた文はこのブラウザの中だけに保存され、サイトには送られません。</p><p class="act"><label class="b" style="cursor:pointer">本文ファイルを読み込む<input type="file" id="tf" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px"></label>${X?'<button class="b" data-tx="del">入れた本文をすべて消す</button>':''}</p><p>または、この単元の本文を貼り付けます。段落(全${need(u)}段落)の間は1行あけてください。</p><textarea id="tp" lang="en" aria-label="本文"></textarea><button class="b p" data-tx="put">この単元に入れる</button><p id="tm" role="status" style="font-weight:700"></p></details>`;
+const keep=()=>{try{localStorage.setItem(TK,JSON.stringify(X));return 1}catch{return 0}};
+const okT=(u,a)=>Array.isArray(a)&&a.length==need(u)&&a.every(p=>typeof p=='string');
+app.addEventListener('change',async e=>{if(e.target.id!='tf'||!e.target.files[0])return;const say=t=>$('tm').textContent=t;let j;try{j=JSON.parse(await e.target.files[0].text())}catch{return say('このファイルは読み込めませんでした。')}
+ const N=U.filter(x=>j&&okT(x,j[x.u]));if(!N.length)return say('本文が見つかりませんでした。');X=X||{};N.forEach(x=>X[x.u]=j[x.u]);const k=keep();view();scrollTo(0,0);if(!k)$('tm').textContent='保存できなかったので、閉じると消えます。'});
+app.addEventListener('click',e=>{const b=e.target.closest('[data-tx]');if(!b)return;if(b.dataset.tx=='del'){if(!b.dataset.arm){b.dataset.arm=1;b.textContent='もう一度押すと消えます';return}X=null;try{localStorage.removeItem(TK)}catch{}view();return}
+ const P=$('tp').value.trim().split(/\n\s*\n/).map(p=>p.replace(/-\n/g,'-').replace(/\s*\n\s*/g,' ').trim()).filter(Boolean);if(P.length!=need(u)){$('tm').textContent=`段落が ${P.length} つです。${need(u)} つになるように、間を1行あけてください。`;return}
+ X=X||{};X[u.u]=P;keep();view();scrollTo(0,0)});
 const read=()=>{const P=paras(),i=U.indexOf(u);document.documentElement.style.setProperty('--fs',S.v.fs+'px');
  const st=(a,b)=>u.s.filter(s=>{const n=+s.l.match(/第(\d+)/)[1];return n>=a&&n<=b}).map(s=>`<div class="st">${slash(s)}<p>${s.p}</p><p><b>訳例</b> ${s.j}</p></div>`).join('');
  app.innerHTML=`<div class="ttl"><div><h1>${u.t}</h1><p class="mut" style="margin:.5rem 0 0">${u.n}</p></div><span class="pic" style="background:${u.bg}">${SC[i]}</span></div>
-<div class="tools act">${P?`<button class="b" data-v="hi" aria-pressed="${!!S.v.hi}">単語マーカー</button>`:''}${P?`<button class="b" data-v="gi" aria-pressed="${!!S.v.gi}">日本語の要点</button><span class="act"><button class="b" data-fs="-2" aria-label="文字を小さく">文字 −</button><button class="b" data-fs="2" aria-label="文字を大きく">文字 +</button></span><span class="mut">マーカーの単語を押すと意味が出ます</span>`:'<span class="mut">本文は教科書を見てください</span>'}</div>
+<div class="tools act">${P?`<button class="b" data-v="hi" aria-pressed="${!!S.v.hi}">単語マーカー</button>`:''}${P?`<button class="b" data-v="gi" aria-pressed="${!!S.v.gi}">日本語の要点</button><span class="act"><button class="b" data-fs="-2" aria-label="文字を小さく">文字 −</button><button class="b" data-fs="2" aria-label="文字を大きく">文字 +</button></span><span class="mut">マーカーの単語を押すと意味が出ます</span>`:'<span class="mut">本文は教科書を見てください。自分の教科書の文を入れると、ここで読めます</span>'}</div>
 <div id="tx" class="${S.v.hi?'':'nohi'} ${S.v.gi||!P?'':'nogi'}">${u.par.map(([n,g])=>{const [a,b=a]=n.split('–').map(Number);let h='';
  for(let k=a;k<=b;k++){const m=P?mark(u,P[k-1]):{h:'',n:[]},end=k==b,ss=end?st(a,b):'';if(!P&&!end)continue;
  h+=`<section class="para" id="p${k}"><span class="k">${P?k:n}</span>${P?`<p class="tx" lang="en">${m.h}</p>`:'<span></span>'}<p class="notes">${m.n.map(([e,j])=>`<b>${e}</b><span>${j}</span>`).join('')}</p><div class="more">${end?`<p class="gist">${g}</p>`:''}<div class="act">${P?sp(P[k-1].replace(/\*/g,''),'この段落を聞く'):''}${ss?`<details style="flex:1 1 220px"><summary>重要文の読み方</summary>${ss}</details>`:''}</div></div></section>`}return h}).join('')}</div>
-<p class="act" style="margin-top:1.5rem"><a class="b p" href="#u${u.u}-yaku">和訳の問題へ</a><a class="b" href="#u${u.u}-goku">語句の問題へ</a></p>`};
+<p class="act" style="margin-top:1.5rem"><a class="b p" href="#u${u.u}-yaku">和訳の問題へ</a><a class="b" href="#u${u.u}-goku">語句の問題へ</a></p>${box()}`};
 // 問題:1問ずつ
 const ans=q=>[...q.f.matchAll(/\{\{(.+?)\}\}/g)].map(m=>m[1].split('|'));
 const list=()=>u.q.filter(q=>q.g==GR[tab]);
@@ -350,7 +358,7 @@ const view=()=>{const m=location.hash.match(/^#u(\d+)-(\w+)$/),n=m&&U.find(x=>x.
  if(!n||!TAB.some(t=>t[0]==m[2])){u=null;home()}else{u=n;tab=m[2];S.last=[u.u,tab];save();bar();tab=='read'?read():tab=='tango'?word():quiz()}};
 addEventListener('hashchange',()=>{view();scrollTo(0,0)});
 const gloss=w=>{const n=w.nextElementSibling;if(n&&n.classList.contains('m')&&n.previousSibling==w)n.remove();else{const s=document.createElement('span');s.className='m';s.lang='ja';s.textContent=w.dataset.m;w.after(s)}};
-app.addEventListener('input',e=>{if(e.target.tagName=='TEXTAREA'){S.t[cur().id]=e.target.value;save()}});
+app.addEventListener('input',e=>{if(e.target.tagName=='TEXTAREA'&&e.target.id!='tp'){S.t[cur().id]=e.target.value;save()}});
 app.addEventListener('change',e=>{if(e.target.closest('.ks'))set(cur(),[...app.querySelectorAll('.ks input')].every(b=>b.checked)?'ok':'ng')});
 app.addEventListener('keydown',e=>{if(e.key=='Enter'&&!e.isComposing){if(e.target.matches('.q input'))check();else if(e.target.matches('.w'))gloss(e.target)}});
 let arm=0;
